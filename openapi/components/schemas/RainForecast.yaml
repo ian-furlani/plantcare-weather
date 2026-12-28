@@ -1,0 +1,9 @@
+type: object
+title: RainForecast
+required: [location]
+properties:
+  location: {type: string}
+  nextRainDate:
+    type: string
+    format: date
+    description: First day with at least 1mm of rain. Left out if no rain in the next 7 days. 
