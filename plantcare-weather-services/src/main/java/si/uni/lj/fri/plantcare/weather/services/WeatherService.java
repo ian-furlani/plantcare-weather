@@ -31,7 +31,7 @@ public class WeatherService {
         List<LocalDate> days = forecast.daily().time();
         List<Double> precipitationSums = forecast.daily().precipitationSum();
         
-        for (int i = 0; i <= days.size(); i++) {
+        for (int i = 0; i < days.size(); i++) {
             if (precipitationSums.get(i) >= MIN_RAIN_MM) {
                 return Optional.of(days.get(i));
             }
