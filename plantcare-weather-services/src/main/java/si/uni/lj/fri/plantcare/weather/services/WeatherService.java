@@ -25,13 +25,26 @@ public class WeatherService {
         try {
             forecast = client.getForecast(LATITUDE, LONGITUDE);
         } catch (Exception e) {
-            throw new IllegalStateException("Open-Meteo returned an unausable forecast: e", e);
+            throw new IllegalStateException("Open-Meteo request failed: ", e);
         }
+
+        if (forecast == null || forecast.daily() == null) {
+            throw new IllegalStateException("Open-Meteo request failed");
+        }
+
         List<LocalDate> days = forecast.daily().time();
         List<Double> precipitationSums = forecast.daily().precipitationSum();
 
+        if (days == null
+                || days.size() == 0
+                || precipitationSums == null
+                || precipitationSums.size() == 0
+                || days.size() != precipitationSums.size()) {
+            throw new IllegalStateException("Open-Meteo request failed");
+        }
+
         for (int i = 0; i < days.size(); i++) {
-            if (precipitationSums.get(i) >= MIN_RAIN_MM) {
+            if (precipitationSums.get(i) != null && precipitationSums.get(i) >= MIN_RAIN_MM) {
                 return Optional.of(days.get(i));
             }
         }
