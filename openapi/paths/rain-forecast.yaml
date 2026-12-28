@@ -1,0 +1,13 @@
+get:
+  tags: [weather]
+  operationId: getRainForecast
+  summary: Get next rainy day
+  responses:
+    '200':
+      description: Next rainy day
+      content:
+        application/json:
+          schema: 
+            $ref: '../components/schemas/RainForecast.yaml'
+    '502':
+      $ref: '../components/responses/BadGateway.yaml'

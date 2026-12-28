@@ -1,0 +1,16 @@
+openapi: 3.1.0
+info:
+  title: PlantCare — Weather
+  version: 1.0.0
+  description: Endpoints for weather in PlantCare app
+  contact:
+    name: Team 1
+servers:
+  - url: http://localhost:8082/v1
+    description: development
+tags:
+  - name: weather
+    description: Plantcare weather
+paths:
+  /rain-forecast:
+    $ref: 'paths/rain-forecast.yaml'
