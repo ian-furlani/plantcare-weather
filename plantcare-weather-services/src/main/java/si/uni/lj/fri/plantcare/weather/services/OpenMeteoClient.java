@@ -9,7 +9,6 @@ import jakarta.ws.rs.QueryParam;
 @RegisterRestClient(configKey = "open-meteo")
 @ClientQueryParam(name = "daily", value="precipitation_sum")
 @ClientQueryParam(name = "forecast_days", value = "7")
-@ClientQueryParam(name = "timezone", value = "Europe/Ljubljana")
 @Path("/v1/forecast")
 public interface OpenMeteoClient {
     @GET
