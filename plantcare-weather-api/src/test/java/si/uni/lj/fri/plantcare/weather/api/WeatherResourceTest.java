@@ -12,6 +12,7 @@ import io.restassured.response.Response;
 import org.junit.jupiter.api.Test;
 
 import si.uni.lj.fri.plantcare.weather.services.WeatherService;
+import si.uni.lj.fri.plantcare.weather.services.exceptions.ForecastUnavailableException;
 
 import java.time.LocalDate;
 import java.util.Optional;
@@ -41,5 +42,17 @@ public class WeatherResourceTest {
         assertEquals(200, response.statusCode());
         assertEquals("Ljubljana", response.jsonPath().getString("location"));
         assertNull(response.jsonPath().getString("nextRainDate"));
+    }
+
+    @Test
+    void returnsBadGatewayWhenForecastIsUnavailable() {
+        when(service.getNextRainDate())
+            .thenThrow(new ForecastUnavailableException("test"));
+
+        Response response = given().get(PATH);
+        assertEquals(502, response.statusCode());
+        assertEquals("application/problem+json", response.contentType());
+        assertEquals(502, response.jsonPath().getInt("status"));
+        assertEquals("Weather forecast unavailable", response.jsonPath().getString("title"));
     }
 }

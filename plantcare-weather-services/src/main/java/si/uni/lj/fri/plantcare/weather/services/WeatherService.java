@@ -1,5 +1,7 @@
 package si.uni.lj.fri.plantcare.weather.services;
 
+import si.uni.lj.fri.plantcare.weather.services.exceptions.ForecastUnavailableException;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
@@ -25,11 +27,11 @@ public class WeatherService {
         try {
             forecast = client.getForecast(LATITUDE, LONGITUDE);
         } catch (Exception e) {
-            throw new IllegalStateException("Open-Meteo request failed: ", e);
+            throw new ForecastUnavailableException("Open-Meteo request failed", e);
         }
 
         if (forecast == null || forecast.daily() == null) {
-            throw new IllegalStateException("Open-Meteo request failed");
+            throw new ForecastUnavailableException("Open-Meteo data missing");
         }
 
         List<LocalDate> days = forecast.daily().time();
@@ -40,7 +42,7 @@ public class WeatherService {
                 || precipitationSums == null
                 || precipitationSums.size() == 0
                 || days.size() != precipitationSums.size()) {
-            throw new IllegalStateException("Open-Meteo request failed");
+            throw new ForecastUnavailableException("Open-Meteo returned unusable data");
         }
 
         for (int i = 0; i < days.size(); i++) {
