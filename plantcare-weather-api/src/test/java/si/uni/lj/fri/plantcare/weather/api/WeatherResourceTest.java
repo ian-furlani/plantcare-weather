@@ -20,7 +20,7 @@ import java.util.Optional;
 @QuarkusTest
 public class WeatherResourceTest {
 
-    private static final String PATH = "/v1/rain-forecast";
+    private static final String PATH = "/v1/weather/forecast/next-rain";
 
     @InjectMock WeatherService service;
 
