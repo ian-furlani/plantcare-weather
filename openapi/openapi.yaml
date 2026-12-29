@@ -12,5 +12,5 @@ tags:
   - name: weather
     description: Plantcare weather
 paths:
-  /rain-forecast:
+  /weather/forecast/next-rain:
     $ref: 'paths/rain-forecast.yaml'
